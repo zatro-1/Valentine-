@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maryella 💛</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe066, #ffd43b);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* card */
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #e03131;
+}
+
+.sunflower {
+    font-size: 80px;
+    margin: 15px 0;
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff6b6b;
+    color: white;
+}
+
+.no {
+    background: #ced4da;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2b8a3e;
+}
+
+/* falling sunflowers */
+.fall {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    animation: drop linear infinite;
+}
+
+@keyframes drop {
+    to {
+        transform: translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Maryella, Will You Be My Valentine? 🌻</h1>
+
+    <div class="sunflower">🌻</div>
+
+    <p>
+        You make my world brighter than sunshine and sunflowers 💛<br>
+        Every moment with you feels magical ✨
+    </p>
+
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" onclick="moveNo(this)">No 😅</button>
+
+    <br><br>
+    <button onclick="toggleMusic()">🎵 Music</button>
+
+    <div id="message"></div>
+</div>
+
+<!-- background music -->
+<audio id="music" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* YES celebration */
+function sayYes() {
+    document.getElementById("message").innerText =
+        "Yay Maryella! You just made me the happiest person alive 🌻❤️";
+
+    confetti();
+}
+
+/* moving NO button */
+function moveNo(btn) {
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+/* music toggle */
+function toggleMusic() {
+    const music = document.getElementById("music");
+    if (music.paused) music.play();
+    else music.pause();
+}
+
+/* falling sunflowers */
+function createSunflower() {
+    const s = document.createElement("div");
+    s.className = "fall";
+    s.innerText = "🌻";
+    s.style.left = Math.random() * window.innerWidth + "px";
+    s.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(s);
+
+    setTimeout(() => s.remove(), 8000);
+}
+setInterval(createSunflower, 400);
+
+/* confetti */
+function confetti() {
+    for (let i = 0; i < 80; i++) {
+        const c = document.createElement("div");
+        c.innerText = "💛";
+        c.style.position = "absolute";
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.top = "-20px";
+        c.style.fontSize = "20px";
+        c.style.animation = "drop 2s linear forwards";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
